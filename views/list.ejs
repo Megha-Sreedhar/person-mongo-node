@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Person List</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+  <h1>Person Management System</h1>
+
+  <a href="/person/add" class="btn btn-primary">+ Add Person</a>
+
+  <!-- 🔍 Search Bar (SAFE: frontend only) -->
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search by name..."
+    onkeyup="searchTable()"
+    style="margin: 15px 0; padding: 8px; width: 250px;"
+  >
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Gender</th>
+      <th>Mobile</th>
+      <th>Actions</th>
+    </tr>
+
+    <% persons.forEach(person => { %>
+      <tr>
+        <td><%= person.name %></td>
+        <td><%= person.age %></td>
+        <td><%= person.gender %></td>
+        <td><%= person.mobile %></td>
+        <td>
+          <a href="/person/edit/<%= person._id %>">Edit</a> |
+          <a href="/person/delete/<%= person._id %>"
+             onclick="return confirm('Delete this person?')">Delete</a>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</div>
+
+<!-- ✅ Client-side Search Script (NO backend impact) -->
+<script>
+function searchTable() {
+  const input = document.getElementById("searchInput");
+  const filter = input.value.toLowerCase();
+  const rows = document.querySelectorAll("table tr");
+
+  rows.forEach((row, index) => {
+    if (index === 0) return; // skip header row
+    const nameCell = row.cells[0];
+    const text = nameCell.textContent.toLowerCase();
+    row.style.display = text.includes(filter) ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
